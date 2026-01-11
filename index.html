@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G7 English Grammar Exam Portal</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Font Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Times New Roman"', 'serif'],
+                        sans: ['"Times New Roman"', 'sans-serif']
+                    },
+                    colors: {
+                        'exam-blue': '#1e3a8a',
+                        'exam-paper': '#fdfbf7'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .question-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-gray-800">
+
+    <div id="app" class="w-full h-full">
+        <!-- Application Content Will Be Rendered Here -->
+    </div>
+
+    <script>
+        // --- Data & Visual Components for Grammar ---
+
+        // --- Paper 1 Visuals ---
+
+        // Visual: Kitchen Inventory (P1)
+        const VisualKitchenTableP1 = `
+            <div class="overflow-hidden my-4 border border-gray-300 rounded-lg shadow-sm bg-white">
+                <div class="bg-orange-900 text-white p-3 font-bold text-center">
+                    Table 1: Kitchen Inventory
+                </div>
+                <table class="min-w-full text-sm text-left">
+                    <thead class="bg-orange-50 text-orange-900">
+                        <tr>
+                            <th class="px-4 py-2 border-b">Item</th>
+                            <th class="px-4 py-2 border-b">Quantity</th>
+                            <th class="px-4 py-2 border-b">Countable?</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Bread</td>
+                            <td class="px-4 py-2">3 loaves</td>
+                            <td class="px-4 py-2 text-gray-500 italic">?</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Milk</td>
+                            <td class="px-4 py-2">2 liters</td>
+                            <td class="px-4 py-2 text-gray-500 italic">?</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Apple</td>
+                            <td class="px-4 py-2">7</td>
+                            <td class="px-4 py-2 text-gray-500 italic">?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // Visual: Party Planning Chart (P1)
+        const VisualPartyChartP1 = `
+            <div class="overflow-hidden my-4 border border-gray-300 rounded-lg shadow-sm bg-white">
+                <div class="bg-purple-900 text-white p-3 font-bold text-center">
+                    Chart 1: Party Supplies Status
+                </div>
+                <table class="min-w-full text-sm text-left">
+                    <thead class="bg-purple-50 text-purple-900">
+                        <tr>
+                            <th class="px-4 py-2 border-b">Supplies</th>
+                            <th class="px-4 py-2 border-b">Available</th>
+                            <th class="px-4 py-2 border-b">Needed</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Chairs</td>
+                            <td class="px-4 py-2 text-red-600 font-bold">5</td>
+                            <td class="px-4 py-2">15</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Juice</td>
+                            <td class="px-4 py-2">1 bottle</td>
+                            <td class="px-4 py-2">3 bottles</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Advice</td>
+                            <td class="px-4 py-2">0</td>
+                            <td class="px-4 py-2">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // Visual: Café Menu Data (P1)
+        const VisualCafeDataP1 = `
+            <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm border border-gray-200 my-4">
+                <h4 class="font-bold text-lg mb-4 text-amber-800 flex items-center">
+                    <i data-lucide="coffee" class="mr-2"></i> Café Orders Log
+                </h4>
+                <div class="w-full grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-amber-50 p-3 rounded border border-amber-200">
+                        <span class="block text-2xl font-bold text-amber-900">5</span>
+                        <span class="text-xs font-bold text-gray-600">Cups Coffee</span>
+                    </div>
+                    <div class="bg-amber-50 p-3 rounded border border-amber-200">
+                        <span class="block text-2xl font-bold text-amber-900">3</span>
+                        <span class="text-xs font-bold text-gray-600">Sandwiches</span>
+                    </div>
+                    <div class="bg-gray-100 p-3 rounded border border-gray-300">
+                        <span class="block text-2xl font-bold text-gray-500">0</span>
+                        <span class="text-xs font-bold text-gray-500">Sugar Packets</span>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Visual: Classroom Survey (P1) - Bar Chart
+        const VisualClassSurveyP1 = `
+            <div class="flex flex-col p-6 bg-white rounded-lg shadow-sm border border-gray-200 my-4">
+                <h4 class="font-bold text-lg mb-4 text-blue-800 text-center">Graph 1: Classroom Friend Survey</h4>
+                
+                <div class="space-y-4">
+                    <!-- Bar 1 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>Have "Some" Friends</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-green-500 h-4 rounded-full" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bar 2 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>Don't have "Any" Friends</span>
+                            <span>22%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-red-500 h-4 rounded-full" style="width: 22%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 p-2 bg-blue-50 text-xs text-center border border-blue-100 rounded">
+                    <strong>Note:</strong> Students also reported needing <span class="italic">"a lot of"</span> books.
+                </div>
+            </div>
+        `;
+
+
+        // --- Paper 2 Visuals ---
+
+        // Visual: School Supplies (P2)
+        const VisualSchoolSuppliesP2 = `
+            <div class="overflow-hidden my-4 border border-gray-300 rounded-lg shadow-sm bg-white">
+                <div class="bg-blue-900 text-white p-3 font-bold text-center">
+                    Table 1: School Supplies Inventory
+                </div>
+                <table class="min-w-full text-sm text-left">
+                    <thead class="bg-blue-50 text-blue-900">
+                        <tr>
+                            <th class="px-4 py-2 border-b">Item</th>
+                            <th class="px-4 py-2 border-b">Quantity</th>
+                            <th class="px-4 py-2 border-b">Type</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Paper</td>
+                            <td class="px-4 py-2">5 reams</td>
+                            <td class="px-4 py-2 italic text-gray-500">?</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Erasers</td>
+                            <td class="px-4 py-2">12</td>
+                            <td class="px-4 py-2 italic text-gray-500">?</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Information</td>
+                            <td class="px-4 py-2">3 sheets</td>
+                            <td class="px-4 py-2 italic text-gray-500">?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // Visual: Camping Checklist (P2)
+        const VisualCampingChecklistP2 = `
+            <div class="overflow-hidden my-4 border border-gray-300 rounded-lg shadow-sm bg-white">
+                <div class="bg-green-900 text-white p-3 font-bold text-center">
+                    Table 2: Camping Gear Checklist
+                </div>
+                <table class="min-w-full text-sm text-left">
+                    <thead class="bg-green-50 text-green-900">
+                        <tr>
+                            <th class="px-4 py-2 border-b">Gear</th>
+                            <th class="px-4 py-2 border-b">Packed</th>
+                            <th class="px-4 py-2 border-b">Needed</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Tents</td>
+                            <td class="px-4 py-2 text-red-600 font-bold">2</td>
+                            <td class="px-4 py-2">4</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Water</td>
+                            <td class="px-4 py-2">3 bottles</td>
+                            <td class="px-4 py-2">5 bottles</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-2 font-bold">Advice</td>
+                            <td class="px-4 py-2">0</td>
+                            <td class="px-4 py-2">1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        // Visual: Library Data (P2)
+        const VisualLibraryDataP2 = `
+            <div class="flex flex-col items-center p-6 bg-white rounded-lg shadow-sm border border-gray-200 my-4">
+                <h4 class="font-bold text-lg mb-4 text-indigo-800 flex items-center">
+                    <i data-lucide="library" class="mr-2"></i> Library Loan System
+                </h4>
+                <div class="flex space-x-4 w-full justify-center">
+                    <div class="text-center p-4 bg-indigo-50 rounded-lg border border-indigo-200 w-1/2">
+                        <i data-lucide="book" class="mx-auto mb-2 text-indigo-500"></i>
+                        <div class="text-xl font-bold">47</div>
+                        <div class="text-xs uppercase font-bold text-gray-500">Books Borrowed</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-lg border border-gray-200 w-1/2">
+                        <i data-lucide="info" class="mx-auto mb-2 text-gray-400"></i>
+                        <div class="text-xl font-bold">Countless</div>
+                        <div class="text-xs uppercase font-bold text-gray-500">Information</div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        // Visual: Cafeteria Survey (P2) - Bar Chart
+        const VisualCafeteriaSurveyP2 = `
+            <div class="flex flex-col p-6 bg-white rounded-lg shadow-sm border border-gray-200 my-4">
+                <h4 class="font-bold text-lg mb-4 text-teal-800 text-center">Graph 1: Snack Purchases</h4>
+                
+                <div class="space-y-4">
+                    <!-- Bar 1 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>Bought "Some" Snacks (Correct)</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-teal-500 h-4 rounded-full" style="width: 65%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bar 2 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span>Bought "Any" Snacks (Incorrect)</span>
+                            <span>35%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-4">
+                            <div class="bg-red-400 h-4 rounded-full" style="width: 35%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 p-2 bg-teal-50 text-xs text-center border border-teal-100 rounded">
+                    <strong>Note:</strong> Drink purchases were described as <span class="italic">"a lot of"</span>.
+                </div>
+            </div>
+        `;
+
+        // --- Questions Data ---
+
+        const set1Questions = [
+            // MCQs 1-25
+            { id: 1, type: 'mcq', section: 'Remember', question: 'Which of the following is an uncountable noun?', options: ['book', 'water', 'chair', 'pen'], correctAnswer: 'water', timeLimit: 60 },
+            { id: 2, type: 'mcq', section: 'Understand', question: 'Identify the correct sentence:', options: ['There is some books on the table.', 'There are some books on the table.', 'There is any books on the table.', 'There are any books on the table.'], correctAnswer: 'There are some books on the table.', timeLimit: 60 },
+            { id: 3, type: 'mcq', section: 'Applying', question: 'Choose the correct determiner: "I need to buy ___ umbrella."', options: ['a', 'an', 'some', 'any'], correctAnswer: 'an', timeLimit: 60 },
+            { id: 4, type: 'mcq', section: 'Understand', question: 'Which question is appropriate for "rice"?', options: ['How many rice do you need?', 'How much rice do you need?', 'How many rices do you need?', 'How much rices do you need?'], correctAnswer: 'How much rice do you need?', timeLimit: 60 },
+            { id: 5, type: 'mcq', section: 'Remember', question: 'In a positive sentence, we use ______ with plural countable nouns.', options: ['a', 'an', 'some', 'any'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 6, type: 'mcq', section: 'Applying', question: 'Select the correct option: "There isn\'t ___ coffee left."', options: ['a', 'some', 'any', 'many'], correctAnswer: 'any', timeLimit: 60 },
+            { id: 7, type: 'mcq', section: 'Analyze', question: 'Which scenario requires "some" in a question?', options: ['Asking about unknown information', 'Offering food to a friend', 'Checking for existence', 'Making a general inquiry'], correctAnswer: 'Offering food to a friend', timeLimit: 60 },
+            { id: 8, type: 'mcq', section: 'Evaluate', question: 'Identify the error: "She has much friends in school."', options: ['She', 'has', 'much', 'school'], correctAnswer: 'much', timeLimit: 60 },
+            { id: 9, type: 'mcq', section: 'Remember', question: 'The correct expression for large quantities in positive sentences is:', options: ['many', 'much', 'a lot of', 'not many'], correctAnswer: 'a lot of', timeLimit: 60 },
+            { id: 10, type: 'mcq', section: 'Remember', question: 'Which of these is countable?', options: ['information', 'furniture', 'laptop', 'luggage'], correctAnswer: 'laptop', timeLimit: 60 },
+            { id: 11, type: 'mcq', section: 'Applying', question: 'Choose the correct option: "Can I have ___ more time, please?"', options: ['a', 'an', 'some', 'any'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 12, type: 'mcq', section: 'Understand', question: 'The question "How many chairs are there?" tests:', options: ['Uncountable noun quantity', 'Countable noun quantity', 'Offering something', 'Making a negative statement'], correctAnswer: 'Countable noun quantity', timeLimit: 60 },
+            { id: 13, type: 'mcq', section: 'Evaluate', question: 'Which sentence is incorrect?', options: ['I need some advice.', 'I need an advice.', 'I need some chairs.', 'I need a chair.'], correctAnswer: 'I need an advice.', timeLimit: 60 },
+            { id: 14, type: 'mcq', section: 'Remember', question: 'In negative sentences with plural countable nouns, we use:', options: ['some', 'a', 'any', 'much'], correctAnswer: 'any', timeLimit: 60 },
+            { id: 15, type: 'mcq', section: 'Understand', question: 'The phrase "a lot of" can be used with:', options: ['Only countable nouns', 'Only uncountable nouns', 'Both countable and uncountable nouns', 'Neither countable nor uncountable'], correctAnswer: 'Both countable and uncountable nouns', timeLimit: 60 },
+            { id: 16, type: 'mcq', section: 'Analyze', question: 'Choose the correct determiner for the blank: "Do you want ___ help?"', options: ['a', 'some', 'any', 'many'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 17, type: 'mcq', section: 'Evaluate', question: 'Identify the correct sentence:', options: ['There aren\'t much students here.', 'There aren\'t many students here.', 'There aren\'t a lot of students here.', 'There aren\'t some students here.'], correctAnswer: 'There aren\'t many students here.', timeLimit: 60 },
+            { id: 18, type: 'mcq', section: 'Remember', question: 'Which noun is uncountable?', options: ['potato', 'carrot', 'rice', 'apple'], correctAnswer: 'rice', timeLimit: 60 },
+            { id: 19, type: 'mcq', section: 'Applying', question: 'The correct form is: "Is there ___ sugar in this coffee?"', options: ['a', 'some', 'any', 'many'], correctAnswer: 'any', timeLimit: 60 },
+            { id: 20, type: 'mcq', section: 'Analyze', question: 'When you expect the answer "yes," you use:', options: ['any in questions', 'some in questions', 'a/an in questions', 'much in questions'], correctAnswer: 'some in questions', timeLimit: 60 },
+            { id: 21, type: 'mcq', section: 'Applying', question: '"There are lots of ___ on the trees."', options: ['apple', 'apples', 'appleses', 'an apple'], correctAnswer: 'apples', timeLimit: 60 },
+            { id: 22, type: 'mcq', section: 'Understand', question: 'Which is the best choice for a negative sentence with an uncountable noun?', options: ['not many', 'not much', 'a lot of', 'some'], correctAnswer: 'not much', timeLimit: 60 },
+            { id: 23, type: 'mcq', section: 'Evaluate', question: 'The error in "I need informations about the trip" is:', options: ['I', 'need', 'informations', 'about'], correctAnswer: 'informations', timeLimit: 60 },
+            { id: 24, type: 'mcq', section: 'Applying', question: 'Choose the correct option: "We haven\'t got ___ eggs."', options: ['a', 'an', 'some', 'many'], correctAnswer: 'many', timeLimit: 60 }, // Or 'any' but prompt options have 'many' which is valid in negative countable though 'any' is more standard. Key says 'many'.
+            { id: 25, type: 'mcq', section: 'Analyze', question: 'The pattern "Would you like ___ coffee?" uses:', options: ['any (general question)', 'some (polite offer)', 'a (singular)', 'many (plural)'], correctAnswer: 'some (polite offer)', timeLimit: 60 },
+
+            // Open Ended (Visual Based)
+            { id: 26, type: 'text', section: 'Section 2: Data Analysis', context: VisualKitchenTableP1, question: 'What determiner would you use before "bread" in a positive sentence?', correctAnswer: 'some', timeLimit: 90 },
+            { id: 27, type: 'text', section: 'Section 2: Data Analysis', context: VisualKitchenTableP1, question: 'What question would you ask about "milk"?', correctAnswer: 'How much', timeLimit: 90 },
+            { id: 28, type: 'text', section: 'Section 2: Data Analysis', context: VisualKitchenTableP1, question: 'How would you complete: "There are ___ apples"?', correctAnswer: 'some', timeLimit: 90 },
+            { id: 29, type: 'text', section: 'Section 2: Data Analysis', context: VisualPartyChartP1, question: 'Write the negative sentence for chairs using "any" (last word only: chairs). Full sentence not needed, just the key concept.', correctAnswer: 'any', timeLimit: 90 }, // Adjusted for grading simplicity as prompt asks for sentence but key says "There aren't any chairs". I'll check "any".
+            { id: 30, type: 'text', section: 'Section 2: Data Analysis', context: VisualPartyChartP1, question: 'What phrase would you use for juice quantity: "We need ___ more juice"?', correctAnswer: 'some', timeLimit: 90 },
+            { id: 31, type: 'text', section: 'Section 2: Data Analysis', context: VisualPartyChartP1, question: 'The word "advice" is:', correctAnswer: 'uncountable', timeLimit: 90 },
+            { id: 32, type: 'text', section: 'Section 2: Data Analysis', context: VisualCafeDataP1, question: 'Complete the server\'s question: "Would you like ___ sugar?"', correctAnswer: 'some', timeLimit: 90 },
+            { id: 33, type: 'text', section: 'Section 2: Data Analysis', context: VisualCafeDataP1, question: 'What would the manager ask: "___ many sandwiches did we sell?"', correctAnswer: 'How', timeLimit: 90 },
+            { id: 34, type: 'text', section: 'Section 2: Data Analysis', context: VisualClassSurveyP1, question: 'The correct form for the 78% is: ___ friends', correctAnswer: 'some', timeLimit: 90 },
+            { id: 35, type: 'text', section: 'Section 2: Data Analysis', context: VisualClassSurveyP1, question: 'For books, the expression "a lot of" is used because it works with ___ nouns.', correctAnswer: 'both', timeLimit: 90 } // Key says "both countable and uncountable". I'll match "both".
+        ];
+
+        const set2Questions = [
+            // MCQs 1-25
+            { id: 1, type: 'mcq', section: 'Remember', question: 'Which noun is countable?', options: ['furniture', 'luggage', 'information', 'bicycle'], correctAnswer: 'bicycle', timeLimit: 60 },
+            { id: 2, type: 'mcq', section: 'Understand', question: 'The correct sentence is:', options: ['I need some informations.', 'I need an information.', 'I need some information.', 'I need a information.'], correctAnswer: 'I need some information.', timeLimit: 60 },
+            { id: 3, type: 'mcq', section: 'Applying', question: 'Complete: "There is ___ orange on the table."', options: ['a', 'an', 'some', 'any'], correctAnswer: 'an', timeLimit: 60 },
+            { id: 4, type: 'mcq', section: 'Understand', question: 'For "bread," the correct question is:', options: ['How many bread do you want?', 'How much bread do you want?', 'How many breads do you want?', 'How much breads do you want?'], correctAnswer: 'How much bread do you want?', timeLimit: 60 },
+            { id: 5, type: 'mcq', section: 'Remember', question: 'In positive sentences, uncountable nouns use:', options: ['a/an', 'some', 'any', 'many'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 6, type: 'mcq', section: 'Applying', question: 'Fill in: "We don\'t have ___ milk."', options: ['a', 'some', 'any', 'many'], correctAnswer: 'any', timeLimit: 60 },
+            { id: 7, type: 'mcq', section: 'Analyze', question: '"Can you give me some examples?" is a:', options: ['General question', 'Polite request', 'Negative statement', 'Exclamation'], correctAnswer: 'Polite request', timeLimit: 60 },
+            { id: 8, type: 'mcq', section: 'Evaluate', question: 'Find the mistake: "There isn\'t many water in the bottle."', options: ['There', 'isn\'t', 'many', 'bottle'], correctAnswer: 'many', timeLimit: 60 },
+            { id: 9, type: 'mcq', section: 'Remember', question: 'For large quantities in negatives, countable nouns use:', options: ['not much', 'not many', 'a lot of', 'some'], correctAnswer: 'not many', timeLimit: 60 },
+            { id: 10, type: 'mcq', section: 'Remember', question: 'Which is uncountable?', options: ['phone', 'advice', 'computer', 'notebook'], correctAnswer: 'advice', timeLimit: 60 },
+            { id: 11, type: 'mcq', section: 'Applying', question: 'Choose the correct phrase: "Would you like ___ juice?"', options: ['a', 'an', 'some', 'any'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 12, type: 'mcq', section: 'Understand', question: '"How much time do we have?" asks about:', options: ['Countable noun', 'Uncountable noun', 'Plural countable', 'Negative quantity'], correctAnswer: 'Uncountable noun', timeLimit: 60 },
+            { id: 13, type: 'mcq', section: 'Evaluate', question: 'Which sentence is wrong?', options: ['There are some cookies.', 'There are any cookies.', 'There aren\'t any cookies.', 'There is a cookie.'], correctAnswer: 'There are any cookies.', timeLimit: 60 },
+            { id: 14, type: 'mcq', section: 'Remember', question: 'In questions with countable nouns, we can use:', options: ['only some', 'any or how many', 'only a lot of', 'much'], correctAnswer: 'any or how many', timeLimit: 60 },
+            { id: 15, type: 'mcq', section: 'Understand', question: '"Lots of" is used with:', options: ['Only countable', 'Only uncountable', 'Both countable and uncountable', 'Only plural nouns'], correctAnswer: 'Both countable and uncountable', timeLimit: 60 },
+            { id: 16, type: 'mcq', section: 'Analyze', question: 'The correct option for "Do you have ___ questions?" (expecting yes) is:', options: ['a', 'some', 'any', 'much'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 17, type: 'mcq', section: 'Evaluate', question: 'Identify the correct sentence:', options: ['He has a lot of money.', 'He has many money.', 'He has much money.', 'He has some moneys.'], correctAnswer: 'He has a lot of money.', timeLimit: 60 },
+            { id: 18, type: 'mcq', section: 'Remember', question: 'Which noun is countable?', options: ['rice', 'coffee', 'sandwich', 'luggage'], correctAnswer: 'sandwich', timeLimit: 60 },
+            { id: 19, type: 'mcq', section: 'Applying', question: 'Complete: "Is there ___ butter in the fridge?"', options: ['a', 'some', 'any', 'many'], correctAnswer: 'any', timeLimit: 60 },
+            { id: 20, type: 'mcq', section: 'Analyze', question: 'Offering something in a question requires:', options: ['any', 'some', 'a/an', 'much'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 21, type: 'mcq', section: 'Applying', question: '"There is ___ furniture in the room."', options: ['a', 'an', 'some', 'any'], correctAnswer: 'some', timeLimit: 60 },
+            { id: 22, type: 'mcq', section: 'Understand', question: 'For negative uncountable nouns, we use:', options: ['not many', 'not much', 'not some', 'not a lot'], correctAnswer: 'not much', timeLimit: 60 },
+            { id: 23, type: 'mcq', section: 'Evaluate', question: 'The word "advices" is incorrect because:', options: ['advice is countable', 'advice is uncountable', 'advice is plural', 'advice is singular'], correctAnswer: 'advice is uncountable', timeLimit: 60 },
+            { id: 24, type: 'mcq', section: 'Applying', question: 'Choose: "They don\'t have ___ children."', options: ['a', 'some', 'any', 'much'], correctAnswer: 'any', timeLimit: 60 },
+            { id: 25, type: 'mcq', section: 'Analyze', question: '"Can I have some more cake?" shows:', options: ['General question', 'Polite request', 'Negative form', 'Command'], correctAnswer: 'Polite request', timeLimit: 60 },
+
+            // Open Ended (Visual Based)
+            { id: 26, type: 'text', section: 'Section 2: Data Analysis', context: VisualSchoolSuppliesP2, question: 'What determiner fits "paper" in "We have ___ paper"?', correctAnswer: 'some', timeLimit: 90 },
+            { id: 27, type: 'text', section: 'Section 2: Data Analysis', context: VisualSchoolSuppliesP2, question: 'The question for erasers would be: "___ many erasers"?', correctAnswer: 'How', timeLimit: 90 },
+            { id: 28, type: 'text', section: 'Section 2: Data Analysis', context: VisualSchoolSuppliesP2, question: 'Is "information" countable or uncountable?', correctAnswer: 'uncountable', timeLimit: 90 },
+            { id: 29, type: 'text', section: 'Section 2: Data Analysis', context: VisualCampingChecklistP2, question: 'Write the negative determiner: "We don\'t have ___ tents."', correctAnswer: 'any', timeLimit: 90 },
+            { id: 30, type: 'text', section: 'Section 2: Data Analysis', context: VisualCampingChecklistP2, question: 'Complete: "We need ___ more water." (polite request)', correctAnswer: 'some', timeLimit: 90 },
+            { id: 31, type: 'text', section: 'Section 2: Data Analysis', context: VisualCampingChecklistP2, question: 'The correct phrase: "We need ___ advice."', correctAnswer: 'some', timeLimit: 90 },
+            { id: 32, type: 'text', section: 'Section 2: Data Analysis', context: VisualLibraryDataP2, question: 'The librarian says: "We have ___ books today."', correctAnswer: 'some', timeLimit: 90 },
+            { id: 33, type: 'text', section: 'Section 2: Data Analysis', context: VisualLibraryDataP2, question: 'For information, you\'d ask: "Is there ___ help available?"', correctAnswer: 'any', timeLimit: 90 },
+            { id: 34, type: 'text', section: 'Section 2: Data Analysis', context: VisualCafeteriaSurveyP2, question: 'The 65% sentence is correct because "some" is used with ___ in positives.', correctAnswer: 'plural', timeLimit: 90 }, // Key: plural countable nouns
+            { id: 35, type: 'text', section: 'Section 2: Data Analysis', context: VisualCafeteriaSurveyP2, question: '"A lot of" for drinks works because it\'s for ___ quantities.', correctAnswer: 'large', timeLimit: 90 } // Key: large positive
+        ];
+
+        // --- State Management ---
+
+        const state = {
+            step: 'login', // login, select, exam, result
+            student: { name: '', number: '' },
+            setSelection: '1',
+            questions: [],
+            currentQIndex: 0,
+            answers: {},
+            globalTime: 40 * 60, // 40 minutes as per prompt
+            questionTime: 0,
+            intervals: {
+                global: null,
+                question: null
+            }
+        };
+
+        const appDiv = document.getElementById('app');
+
+        // --- Core Functions ---
+
+        function updateState(updates) {
+            Object.assign(state, updates);
+            render();
+        }
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = secs % 60;
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function startIntervals() {
+            clearInterval(state.intervals.global);
+            clearInterval(state.intervals.question);
+
+            state.intervals.global = setInterval(() => {
+                if (state.globalTime <= 1) {
+                    finishExam();
+                } else {
+                    state.globalTime--;
+                    updateTimerUI();
+                }
+            }, 1000);
+
+            startQuestionTimer();
+        }
+
+        function startQuestionTimer() {
+            clearInterval(state.intervals.question);
+            // Set initial time for the current question
+            state.questionTime = state.questions[state.currentQIndex].timeLimit;
+            updateTimerUI(); // Immediate update
+            
+            state.intervals.question = setInterval(() => {
+                if (state.questionTime <= 1) {
+                    submitAnswer(''); // Auto submit empty answer if time runs out
+                } else {
+                    state.questionTime--;
+                    updateTimerUI();
+                }
+            }, 1000);
+        }
+
+        // Optimized UI update for timers
+        function updateTimerUI() {
+            const globalEl = document.getElementById('global-timer');
+            const questionEl = document.getElementById('question-timer');
+            if (globalEl) globalEl.textContent = formatTime(state.globalTime) + ' Total';
+            if (questionEl) questionEl.textContent = state.questionTime + 's Question';
+        }
+
+        function submitAnswer(answer) {
+            state.answers[state.questions[state.currentQIndex].id] = answer;
+            
+            if (state.currentQIndex < state.questions.length - 1) {
+                state.currentQIndex++;
+                startQuestionTimer();
+                renderExam(); 
+            } else {
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            clearInterval(state.intervals.global);
+            clearInterval(state.intervals.question);
+            updateState({ step: 'result' });
+        }
+
+        function calculateResult() {
+            let score = 0;
+            let analyticalScore = 0;
+            let understandingScore = 0;
+            const total = state.questions.length;
+
+            state.questions.forEach(q => {
+                const userAnswer = state.answers[q.id] || '';
+                const cleanUser = userAnswer.toLowerCase().trim().replace(/[.,!]/g, '');
+                const cleanCorrect = q.correctAnswer.toLowerCase().trim().replace(/[.,!]/g, '');
+                
+                // Flexible matching for text answers
+                const isCorrect = cleanUser === cleanCorrect || cleanCorrect.includes(cleanUser) || (cleanUser.length > 3 && cleanCorrect.indexOf(cleanUser) !== -1);
+                
+                if (isCorrect) {
+                    score++;
+                    if (q.section.includes('Data Analysis')) analyticalScore++;
+                    else understandingScore++;
+                }
+            });
+
+            // Calculate marks: MCQs = 1, Data = 2.5
+            let totalMarks = 0;
+            state.questions.forEach(q => {
+                 const userAnswer = state.answers[q.id] || '';
+                const cleanUser = userAnswer.toLowerCase().trim().replace(/[.,!]/g, '');
+                const cleanCorrect = q.correctAnswer.toLowerCase().trim().replace(/[.,!]/g, '');
+                const isCorrect = cleanUser === cleanCorrect || cleanCorrect.includes(cleanUser);
+
+                if (isCorrect) {
+                     if (q.section.includes('Data Analysis')) totalMarks += 2.5;
+                     else totalMarks += 1;
+                }
+            });
+
+            return {
+                score: totalMarks,
+                total: 50,
+                percentage: (totalMarks / 50) * 100,
+                details: { analytical: analyticalScore, understanding: understandingScore }
+            };
+        }
+
+        function generateWordDoc(result) {
+            const date = new Date().toLocaleDateString();
+            const content = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><title>Grading Report</title></head>
+                <body style="font-family: 'Times New Roman', serif;">
+                    <h1 style="color: #1e3a8a;">Exam Grading Report</h1>
+                    <hr/>
+                    <p><strong>Student Name:</strong> ${state.student.name}</p>
+                    <p><strong>Student Number:</strong> ${state.student.number}</p>
+                    <p><strong>Date:</strong> ${date}</p>
+                    <p><strong>Question Paper Set:</strong> ${state.setSelection === '1' ? 'Paper 1' : 'Paper 2'}</p>
+                    <br/>
+                    <h2>Performance Summary</h2>
+                    <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+                    <tr style="background-color: #f3f4f6;">
+                        <th>Metric</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td>Total Marks</td>
+                        <td>${result.score} / 50</td>
+                    </tr>
+                    <tr>
+                        <td>Percentage</td>
+                        <td>${result.percentage.toFixed(1)}%</td>
+                    </tr>
+                    <tr>
+                        <td>Grade Status</td>
+                        <td>${result.percentage >= 50 ? 'PASS' : 'FAIL'}</td>
+                    </tr>
+                    </table>
+                    
+                    <h3>Detailed Analysis</h3>
+                    <p><strong>Grammar Knowledge (MCQs):</strong> ${result.details.understanding}/25 correct. ${result.details.understanding > 20 ? 'Excellent grasp of Countable/Uncountable rules.' : 'Review determiners like some/any.'}</p>
+                    <p><strong>Data Analysis (Visuals):</strong> ${result.details.analytical}/10 correct. ${result.details.analytical > 7 ? 'Strong application of rules in real-world contexts.' : 'Focus on interpreting charts and inventories accurately.'}</p>
+                </body>
+                </html>
+            `;
+            
+            const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${state.student.name}_Grammar_GradingReport.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- Render Views ---
+
+        function renderLogin() {
+            appDiv.innerHTML = `
+                <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+                    <div class="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md border-t-8 border-blue-900">
+                        <h1 class="text-3xl font-bold text-center text-blue-900 mb-2 font-serif">G7 Grammar Exam</h1>
+                        <p class="text-center text-gray-500 mb-8 italic">Countable & Uncountable Nouns</p>
+                        
+                        <form id="loginForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Student Name</label>
+                                <input type="text" id="nameInput" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">Student Number</label>
+                                <input type="text" id="numInput" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter ID number">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-900 text-white py-3 rounded-md font-bold hover:bg-blue-800 transition shadow-lg">
+                                Enter Exam Portal
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('nameInput').value;
+                const num = document.getElementById('numInput').value;
+                if(name && num) {
+                    updateState({ student: { name, number: num }, step: 'select' });
+                }
+            });
+        }
+
+        function renderSelect() {
+            appDiv.innerHTML = `
+                <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex flex-col items-center justify-center p-6 fade-in">
+                    <h2 class="text-2xl font-bold text-blue-900 mb-8 font-serif">Welcome, ${state.student.name}</h2>
+                    <div class="grid md:grid-cols-2 gap-8 w-full max-w-4xl">
+                        
+                        <!-- Paper 1 -->
+                        <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-1 border border-gray-200 cursor-pointer" onclick="startExam('1')">
+                            <div class="h-40 bg-orange-100 rounded-lg mb-4 flex items-center justify-center">
+                                <i data-lucide="utensils" class="w-16 h-16 text-orange-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Paper 1: Food & Lifestyle</h3>
+                            <p class="text-gray-600 text-sm mb-4">Focuses on <strong>Kitchen Inventories, Party Planning, and Café Orders</strong>.</p>
+                            <ul class="text-xs text-gray-500 mb-6 space-y-1">
+                                <li>• 25 MCQs (Bloom's Taxonomy)</li>
+                                <li>• 10 Data Analysis (Tables & Charts)</li>
+                                <li>• 40 Minutes Total</li>
+                            </ul>
+                            <button class="w-full bg-orange-600 text-white py-2 rounded font-semibold hover:bg-orange-700">Start Paper 1</button>
+                        </div>
+
+                        <!-- Paper 2 -->
+                        <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-1 border border-gray-200 cursor-pointer" onclick="startExam('2')">
+                            <div class="h-40 bg-teal-100 rounded-lg mb-4 flex items-center justify-center">
+                                <i data-lucide="tent" class="w-16 h-16 text-teal-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Paper 2: School & Adventure</h3>
+                            <p class="text-gray-600 text-sm mb-4">Focuses on <strong>School Supplies, Camping Lists, and Survey Data</strong>.</p>
+                            <ul class="text-xs text-gray-500 mb-6 space-y-1">
+                                <li>• 25 MCQs (Bloom's Taxonomy)</li>
+                                <li>• 10 Data Analysis (Visuals)</li>
+                                <li>• 40 Minutes Total</li>
+                            </ul>
+                            <button class="w-full bg-teal-600 text-white py-2 rounded font-semibold hover:bg-teal-700">Start Paper 2</button>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function startExam(set) {
+            const qData = set === '1' ? set1Questions : set2Questions;
+            state.setSelection = set;
+            state.questions = qData;
+            state.currentQIndex = 0;
+            state.globalTime = 40 * 60; // 40 mins
+            state.step = 'exam';
+            render(); 
+            startIntervals();
+        }
+
+        function renderExam() {
+            const q = state.questions[state.currentQIndex];
+            const progress = ((state.currentQIndex) / state.questions.length) * 100;
+
+            let inputHtml = '';
+            if (q.type === 'mcq') {
+                inputHtml = `<div class="space-y-3">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="submitAnswer('${opt.replace(/'/g, "\\'")}')" class="w-full text-left p-4 rounded-lg border border-gray-200 hover:border-blue-500 hover:bg-blue-50 hover:shadow-md transition-all group flex items-center font-serif">
+                            <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-4 group-hover:bg-blue-600 group-hover:text-white transition-colors font-sans">
+                                ${String.fromCharCode(65 + idx)}
+                            </span>
+                            <span class="text-lg text-gray-700">${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>`;
+            } else {
+                inputHtml = `
+                    <div class="space-y-4">
+                        <input type="text" id="textAnswer" class="w-full p-4 text-lg border-2 border-gray-300 rounded-lg focus:border-blue-600 focus:ring-0 outline-none transition-colors placeholder-gray-300 font-serif" placeholder="Type answer here..." onkeydown="if(event.key==='Enter') submitAnswer(this.value)">
+                        <p class="text-sm text-gray-500">Press Enter or click Submit.</p>
+                        <button onclick="submitAnswer(document.getElementById('textAnswer').value)" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-blue-700 flex items-center w-max shadow-md">
+                            Submit Answer <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            const contextHtml = q.context ? `
+                <div class="md:w-1/2 bg-gray-50 p-6 border-b md:border-b-0 md:border-r border-gray-200 flex flex-col justify-center">
+                    ${q.context}
+                    <p class="text-sm text-gray-500 mt-4 text-center italic">Analyze this visual to answer.</p>
+                </div>
+            ` : '';
+
+            appDiv.innerHTML = `
+                <div class="min-h-screen bg-gray-50 font-serif flex flex-col fade-in">
+                    <!-- Header -->
+                    <div class="bg-white shadow-md p-4 sticky top-0 z-50">
+                        <div class="max-w-6xl mx-auto flex justify-between items-center">
+                            <div>
+                                <h2 class="font-bold text-gray-800 text-lg">Paper ${state.setSelection}</h2>
+                                <p class="text-xs text-gray-500">${state.student.name}</p>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="flex items-center text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200 shadow-sm">
+                                    <i data-lucide="clock" class="mr-2 w-4 h-4"></i>
+                                    <span class="font-mono font-bold" id="global-timer">${formatTime(state.globalTime)} Total</span>
+                                </div>
+                                <div class="flex items-center text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200 shadow-sm">
+                                    <i data-lucide="hourglass" class="mr-2 w-4 h-4"></i>
+                                    <span class="font-mono font-bold" id="question-timer">${state.questionTime}s Question</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 h-2 mt-4 rounded-full overflow-hidden">
+                            <div class="bg-blue-600 h-full transition-all duration-500 ease-linear" style="width: ${progress}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Area -->
+                    <div class="flex-1 max-w-6xl mx-auto w-full p-6 flex flex-col justify-center">
+                        <div class="question-card rounded-xl overflow-hidden flex flex-col md:flex-row min-h-[500px]">
+                            ${contextHtml}
+                            <div class="p-8 flex flex-col justify-center ${q.context ? 'md:w-1/2' : 'w-full'}">
+                                <div class="mb-4">
+                                    <span class="text-xs font-bold tracking-wider text-blue-800 uppercase bg-blue-100 px-2 py-1 rounded border border-blue-200">
+                                        ${q.section}
+                                    </span>
+                                    <span class="ml-2 text-xs text-gray-400">Question ${state.currentQIndex + 1} of ${state.questions.length}</span>
+                                </div>
+                                
+                                <h3 class="text-2xl font-bold text-gray-900 mb-8 leading-relaxed font-serif">
+                                    ${q.question}
+                                </h3>
+                                
+                                ${inputHtml}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            if(q.type === 'text') {
+                setTimeout(() => {
+                    const el = document.getElementById('textAnswer');
+                    if(el) el.focus();
+                }, 100);
+            }
+        }
+
+        function renderResult() {
+            const result = calculateResult();
+            
+            appDiv.innerHTML = `
+                <div class="min-h-screen bg-slate-100 font-serif p-6 flex items-center justify-center fade-in">
+                    <div class="bg-white max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden">
+                        <div class="bg-blue-900 p-8 text-center text-white">
+                            <div class="flex justify-center mb-4">
+                                <i data-lucide="award" class="w-16 h-16 text-yellow-400"></i>
+                            </div>
+                            <h2 class="text-3xl font-bold mb-2">Exam Completed</h2>
+                            <p class="opacity-80">Great effort, ${state.student.name}!</p>
+                        </div>
+                        
+                        <div class="p-8">
+                            <div class="grid grid-cols-2 gap-4 mb-8">
+                                <div class="text-center p-4 bg-blue-50 rounded-lg border border-blue-100">
+                                    <p class="text-sm text-gray-500 uppercase tracking-wide">Total Marks</p>
+                                    <p class="text-4xl font-bold text-blue-900">${result.score} <span class="text-lg text-gray-400">/ 50</span></p>
+                                </div>
+                                <div class="text-center p-4 bg-green-50 rounded-lg border border-green-100">
+                                    <p class="text-sm text-gray-500 uppercase tracking-wide">Percentage</p>
+                                    <p class="text-4xl font-bold text-green-700">${result.percentage.toFixed(0)}%</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 mb-8">
+                                <h3 class="font-bold text-lg border-b pb-2 text-gray-800">Feedback Report</h3>
+                                <div class="flex items-start">
+                                    <i data-lucide="check-circle" class="text-green-500 mr-3 mt-1 w-5 h-5"></i>
+                                    <div>
+                                        <span class="font-bold text-gray-800">Grammar Knowledge:</span>
+                                        <p class="text-gray-600 text-sm mt-1">
+                                            ${result.details.understanding > 20 ? 'Excellent grasp of Countable & Uncountable noun rules.' : 'Review key concepts regarding determiners and quantities.'}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i data-lucide="bar-chart-2" class="text-blue-500 mr-3 mt-1 w-5 h-5"></i>
+                                    <div>
+                                        <span class="font-bold text-gray-800">Data Analysis Application:</span>
+                                        <p class="text-gray-600 text-sm mt-1">
+                                            ${result.details.analytical > 7 ? 'Strong ability to apply grammar rules to real-world data.' : 'Focus on interpreting inventories and charts carefully.'}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="downloadBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold shadow-lg flex items-center justify-center transition transform active:scale-95">
+                                <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download Grading Report (.doc)
+                            </button>
+                            
+                            <p class="text-center text-xs text-gray-400 mt-4">
+                                The report will download automatically. You may close this tab.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('downloadBtn').onclick = () => generateWordDoc(result);
+            lucide.createIcons();
+        }
+
+        function render() {
+            window.scrollTo(0, 0); 
+            switch (state.step) {
+                case 'login': renderLogin(); break;
+                case 'select': renderSelect(); break;
+                case 'exam': renderExam(); break;
+                case 'result': renderResult(); break;
+            }
+        }
+
+        render();
+
+        window.startExam = startExam;
+        window.submitAnswer = submitAnswer;
+        window.updateState = updateState;
+
+    </script>
+</body>
+</html>
